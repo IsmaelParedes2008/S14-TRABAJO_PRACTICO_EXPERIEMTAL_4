@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor de Texto + Analizador</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background-image: url("fondo.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .editor-wrapper {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        #editor {
+            min-height: 180px;
+        }
+    </style>
+</head>
+
+<body class="p-6">
+
+<h1 class="text-3xl font-bold text-center mb-6 text-white drop-shadow-lg">
+    Editor y Analizador de Texto
+</h1>
+
+<div class="max-w-4xl mx-auto editor-wrapper">
+
+    <!-- herramientas -->
+<div class="flex flex-wrap gap-2 mb-4">
+
+    <button onclick="cmd('bold')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">N</button>
+    <button onclick="cmd('italic')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 italic">I</button>
+    <button onclick="cmd('underline')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300 underline">U</button>
+
+    <select onchange="cmdValue('fontSize', this.value)" class="px-2 py-1 bg-gray-200 rounded">
+        <option value="3">Tamaño</option>
+        <option value="2">Pequeño</option>
+        <option value="3">Normal</option>
+        <option value="5">Grande</option>
+        <option value="7">Muy grande</option>
+    </select>
+
+    <input type="color" onchange="cmdValue('foreColor', this.value)" class="w-10 h-10 p-1 rounded">
+
+    <button onclick="cmd('justifyLeft')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">⯇</button>
+    <button onclick="cmd('justifyCenter')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">≡</button>
+    <button onclick="cmd('justifyRight')" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">⯈</button>
+
+    <!-- botones (SI VES ESTO ERES CACHUDO) -->
+    <button onclick="copiar()" class="px-3 py-1 bg-blue-400 text-white rounded hover:bg-blue-500">Copiar</button>
+    <button onclick="cortar()" class="px-3 py-1 bg-blue-400 text-white rounded hover:bg-blue-500">Cortar</button>
+    <button onclick="pegar()" class="px-3 py-1 bg-blue-400 text-white rounded hover:bg-blue-500">Pegar</button>
+
+    <button onclick="limpiar()" class="px-3 py-1 bg-red-400 text-white rounded hover:bg-red-500">Limpiar</button>
+</div>
+
+
+    <!-- editor -->
+    <div id="editor"
+         contenteditable="true"
+         class="p-4 border rounded-lg bg-gray-50 shadow-inner">
+    </div>
+
+    <button onclick="analizar()"
+            class="mt-4 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg">
+        Analizar Texto
+    </button>
+
+    <!-- resultados -->
+    <div id="resultados"
+         class="mt-6 p-4 bg-gray-100 border rounded-lg whitespace-pre-line">
+    </div>
+
+</div>
+
+<!-- Archivo JS externo -->
+<script src="codigo.js"></script>
+
+</body>
+</html>
